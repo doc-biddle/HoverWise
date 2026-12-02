@@ -604,8 +604,10 @@ end
 local WAND_SLOT = INVSLOT_RANGED or 18
 local GCD = 1.5
 
--- Your wand's damage per second, the way the character sheet works it out: average hit plus bonuses, times the
--- damage modifier (which carries talents such as Wand Specialization), divided by the attack speed. nil without a wand.
+-- Your wand's damage per second: average hit times the damage modifier (which carries talents such as Wand
+-- Specialization), divided by the attack speed the game reports (which carries any ranged haste). The character
+-- sheet also adds bonusPos/bonusNeg, but real wand hits don't get them (on WoW Forever they carry about 39 a shot at
+-- level 25, more than doubling the figure), so they are left out. nil without a wand.
 local function WandDPS()
 	local itemID = GetInventoryItemID("player", WAND_SLOT)
 	if not itemID then return nil end
@@ -617,8 +619,21 @@ local function WandDPS()
 		if Secret(v) then return nil end
 	end
 	if not speed or speed <= 0 or not minDamage then return nil end
-	local hit = ((minDamage + maxDamage) / 2 + (bonusPos or 0) + (bonusNeg or 0)) * (percent or 1)
-	return math.max(hit, 1) / speed, speed, minDamage, maxDamage, percent
+	local hit = (minDamage + maxDamage) / 2 * (percent or 1)
+	return math.max(hit, 1) / speed, speed, minDamage, maxDamage, percent, bonusPos, bonusNeg
+end
+
+-- The speed printed on the wand's own tooltip ("Speed 1.80"), for /hoverwise wand. nil if it can't be read.
+local function WandTooltipSpeed()
+	local data = C_TooltipInfo and C_TooltipInfo.GetInventoryItem and C_TooltipInfo.GetInventoryItem("player", WAND_SLOT)
+	for _, line in ipairs(data and data.lines or {}) do
+		for _, text in ipairs({ line.leftText, line.rightText }) do
+			if type(text) == "string" and not Secret(text) then
+				local speed = text:match("^%s*%a+%s+(%d+[%.,]%d+)%s*$")
+				if speed then return tonumber((speed:gsub(",", "."))) end
+			end
+		end
+	end
 end
 
 local function Number(text) return tonumber((text:gsub(",", ""))) end
@@ -985,10 +1000,15 @@ end)
 SLASH_HOVERWISE1 = "/hoverwise"
 SlashCmdList.HOVERWISE = function(msg)
 	if (msg or ""):lower():match("^%s*wand") then
-		local dps, speed, minDamage, maxDamage, percent = WandDPS()
+		local dps, speed, minDamage, maxDamage, percent, bonusPos, bonusNeg = WandDPS()
 		if not dps then print("HoverWise: no wand equipped (or its numbers are hidden right now).") return end
 		print(("HoverWise wand: %.1f damage per second (%s to %s damage, speed %.2f, modifier %.2f). Talents such as Wand Specialization are already part of the damage range.")
 			:format(dps, tostring(minDamage), tostring(maxDamage), speed, percent or 1))
+		local itemSpeed = WandTooltipSpeed()
+		local haste = GetRangedHaste and GetRangedHaste()
+		print(("HoverWise wand: speed on the wand itself %s, ranged haste %s; bonus damage the game reports +%s / %s, left out (wand hits don't get it).")
+			:format(itemSpeed and ("%.2f"):format(itemSpeed) or "?", (haste and not Secret(haste)) and ("%.1f%%"):format(haste) or "?",
+				tostring(bonusPos or 0), tostring(bonusNeg or 0)))
 		return
 	end
 	local vendor = (msg or ""):lower():match("^%s*vendor%s*(%a*)")

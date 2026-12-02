@@ -300,4 +300,30 @@ function cases.sell_price_line_hidden_only_when_another_addon_shows_it()
 	T.eq(SellPriceHidden("auto", { Auctionator = FakeAuctionator(true), MerchantFrame = { IsShown = function() return true end } }), false, "at a merchant the game's line stays")
 end
 
+-- Drain's Greater Magic Wand on 2 Dec 2026: 22-41 damage, speed 1.80 on the wand, 1.57 as the game reports it, and
+-- a +39 bonus the character sheet adds but real wand hits (23-38) never get.
+local function WandWorld()
+	local game, h = World({})
+	game.GetInventoryItemID = function(_, slot) if slot == 18 then return 11288 end end
+	game.C_Item.GetItemInfoInstant = function() return 11288, "Weapon", "Wands", "INVTYPE_RANGEDRIGHT", "", 2, 19 end
+	game.UnitRangedDamage = function() return 1.57, 22, 41, 39, 0, 1.00 end
+	game.GetRangedHaste = function() return 14.6 end
+	game.C_TooltipInfo = { GetInventoryItem = function() return { lines = {
+		{ leftText = "Greater Magic Wand" }, { leftText = "22 - 41 Arcane Damage", rightText = "Speed 1.80" },
+		{ leftText = "(17.5 damage per second)" } } } end }
+	return game, h
+end
+
+function cases.wand_damage_leaves_out_the_bonus_wand_hits_never_get()
+	local _, h = WandWorld()
+	h.Slash("HOVERWISE", "wand")
+	local out = table.concat(h.Printed(), "\n")
+	T.has(out, "20.1 damage per second", "average hit 31.5 over the game's 1.57 speed")
+	T.lacks(out, "45.0", "not with the +39 bonus added")
+	T.has(out, "speed on the wand itself 1.80", "the wand's own speed, to compare")
+	T.has(out, "ranged haste 14.6%", "the haste behind the difference")
+	T.has(out, "+39", "the bonus that was left out")
+	T.clean(h)
+end
+
 return cases

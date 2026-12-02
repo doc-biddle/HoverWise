@@ -1,4 +1,4 @@
--- Made by tests/make_client_api.py from /biddle apidump, client build 1.60.1.70938. Do not edit.
+-- Made by tests/make_client_api.py from /biddle apidump, client build 1.60.1.71091. Do not edit.
 std = "lua51"
 max_line_length = false
 exclude_files = { "tests/", ".release/" }
@@ -24,6 +24,7 @@ read_globals = {
 	C_SettingsUtil = { fields = { "OpenSettingsPanel" } },
 	C_SkillInfo = { fields = { "GetNumSkillLines", "GetSkillLineInfo" } },
 	C_Spell = { fields = { "GetSpellInfo", "IsSpellHarmful" } },
+	C_TooltipInfo = { fields = { "GetInventoryItem" } },
 	"CanLootUnit",
 	"CreateFrame",
 	"CreateSettingsListSectionHeaderInitializer",
@@ -45,6 +46,7 @@ read_globals = {
 	"GetNumGroupMembers",
 	"GetNumSubgroupMembers",
 	"GetQuestDifficultyColor",
+	"GetRangedHaste",
 	"GetTime",
 	"INVSLOT_RANGED",
 	"ITEM_MIN_SKILL",
@@ -61,6 +63,7 @@ read_globals = {
 	"Settings",
 	"TARGET",
 	"TooltipDataProcessor",
+	"TradeSkillMasterDB",
 	"UIParent",
 	"UNIT_ALREADY_SKINNED_LEATHER",
 	"UNIT_SKINNABLE_LEATHER",
@@ -106,5 +109,4 @@ read_globals = {
 	"GetSpellInfo",
 	"IsAddOnLoaded",
 	"IsHarmfulSpell",
-	"TradeSkillMasterDB",
 }

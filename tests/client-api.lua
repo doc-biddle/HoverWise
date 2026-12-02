@@ -1,4 +1,4 @@
--- Made by tests/make_client_api.py from /biddle apidump, client build 1.60.1.70938. Do not edit.
+-- Made by tests/make_client_api.py from /biddle apidump, client build 1.60.1.71091. Do not edit.
 -- The game names this addon or its tests mention, as the real client has them.
 return {
 	globals = {
@@ -11,6 +11,7 @@ return {
 		["C_SettingsUtil"] = "t",
 		["C_SkillInfo"] = "t",
 		["C_Spell"] = "t",
+		["C_TooltipInfo"] = "t",
 		["CanLootUnit"] = "f",
 		["CreateFrame"] = "f",
 		["CreateSettingsListSectionHeaderInitializer"] = "f",
@@ -27,6 +28,7 @@ return {
 		["GetNumGroupMembers"] = "f",
 		["GetNumSubgroupMembers"] = "f",
 		["GetQuestDifficultyColor"] = "f",
+		["GetRangedHaste"] = "f",
 		["GetTime"] = "f",
 		["HoverWiseDB"] = "t",
 		["INVSLOT_RANGED"] = "n",
@@ -45,6 +47,7 @@ return {
 		["SlashCmdList"] = "t",
 		["TARGET"] = "s",
 		["TooltipDataProcessor"] = "t",
+		["TradeSkillMasterDB"] = "t",
 		["UIParent"] = "t",
 		["UNIT_ALREADY_SKINNED_LEATHER"] = "s",
 		["UNIT_SKINNABLE_LEATHER"] = "s",
@@ -89,5 +92,6 @@ return {
 		["C_SettingsUtil"] = { ["OpenSettingsPanel"] = "f" },
 		["C_SkillInfo"] = { ["GetNumSkillLines"] = "f", ["GetSkillLineInfo"] = "f" },
 		["C_Spell"] = { ["GetSpellInfo"] = "f", ["IsSpellHarmful"] = "f" },
+		["C_TooltipInfo"] = { ["GetInventoryItem"] = "f" },
 	},
 }

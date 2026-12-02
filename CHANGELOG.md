@@ -3,6 +3,9 @@
 Versions follow semantic versioning: MAJOR.MINOR.PATCH.
 MAJOR for changes that break saved settings or commands, MINOR for new features, PATCH for fixes.
 
+## 1.3.3 (2026-12-02)
+- The wand comparison on spell tooltips overstated your wand, sometimes more than twice over, so it could say to wand when the spell did more. It added a bonus the character sheet lists (about 39 a shot at level 25) that real wand hits don't get. Now it is the wand's average hit times its damage modifier, over the attack speed the game reports. `/hoverwise wand` also prints the speed on the wand itself, your ranged haste and the bonus it leaves out.
+
 ## 1.3.2 (2026-11-25)
 - Forever's new Heavy Thorium Vein (Mount Hyjal) shows the Mining skill it needs, 300, like the other ore veins.
 
